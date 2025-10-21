@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+{% block content %}
+    <div class="row justify-content-center mt-4">
+        <div class="col-md-7">
+            <div class="card shadow-lg p-3 mb-5 bg-white rounded">
+                <div class="card-body">
+                    <h2 class="card-title text-center text-success mb-4">Job Seeker Sign Up</h2>
+                    <form method="POST" action="">
+                        {{ form.hidden_tag() }}
+                        <fieldset class="form-group">
+                            
+                            <h5 class="text-success border-bottom pb-2 mb-3">Personal & Contact Information</h5>
+                            
+                            <div class="form-row">
+                                <div class="form-group col-md-6">
+                                    {{ form.full_name.label(class="form-control-label") }}
+                                    {{ form.full_name(class="form-control form-control-lg", placeholder="Your Full Name") }}
+                                </div>
+                                <div class="form-group col-md-6">
+                                    {{ form.phone_number.label(class="form-control-label") }}
+                                    {{ form.phone_number(class="form-control form-control-lg", placeholder="Phone Number") }}
+                                </div>
+                            </div>
+
+                            <h5 class="text-success border-bottom pb-2 mt-4 mb-3">Background Details</h5>
+                            
+                            <div class="form-row">
+                                <div class="form-group col-md-6">
+                                    {{ form.highest_education.label(class="form-control-label") }}
+                                    {{ form.highest_education(class="form-control form-control-lg") }}
+                                </div>
+                                <div class="form-group col-md-6">
+                                    {{ form.experience_level.label(class="form-control-label") }}
+                                    {{ form.experience_level(class="form-control form-control-lg") }}
+                                </div>
+                            </div>
+
+                            <h5 class="text-success border-bottom pb-2 mt-4 mb-3">Account Credentials</h5>
+                            
+                            <div class="form-group">
+                                {{ form.email.label(class="form-control-label") }}
+                                {{ form.email(class="form-control form-control-lg", placeholder="Email Address") }}
+                            </div>
+                            <div class="form-group">
+                                {{ form.username.label(class="form-control-label") }}
+                                {{ form.username(class="form-control form-control-lg", placeholder="Choose Username") }}
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="form-group col-md-6">
+                                    {{ form.password.label(class="form-control-label") }}
+                                    {{ form.password(class="form-control form-control-lg", placeholder="Password") }}
+                                    <small class="form-text text-muted">Must be 8+, U/L case, number, special char.</small>
+                                </div>
+                                <div class="form-group col-md-6">
+                                    {{ form.confirm_password.label(class="form-control-label") }}
+                                    {{ form.confirm_password(class="form-control form-control-lg", placeholder="Confirm Password") }}
+                                </div>
+                            </div>
+                        </fieldset>
+                        <div class="form-group mt-4">
+                            {{ form.submit(class="btn btn-success btn-lg btn-block") }}
+                        </div>
+                    </form>
+                </div>
+            </div>
+            <div class="border-top pt-3 text-center">
+                <small class="text-muted">
+                    Already Have An Account? <a class="ml-2 font-weight-bold" href="{{ url_for('auth.login') }}">Sign In</a>
+                </small>
+            </div>
+        </div>
+    </div>
+{% endblock content %}

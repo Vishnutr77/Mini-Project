@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block content %}
+    <div class="row justify-content-center mt-4">
+        <div class="col-md-7">
+            <div class="card shadow p-4 mb-5 bg-white rounded">
+                <h2 class="card-title text-center text-primary mb-4">Edit Company Profile</h2>
+                <form method="POST" action="{{ url_for('employer.edit_profile') }}">
+                    {{ form.hidden_tag() }}
+                    <fieldset class="form-group">
+                        
+                        <h5 class="text-primary border-bottom pb-2 mb-3">Company Information</h5>
+                        
+                        <div class="form-group">
+                            {{ form.company_name.label(class="form-control-label") }}
+                            {{ form.company_name(class="form-control form-control-lg") }}
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group col-md-6">
+                                {{ form.company_industry.label(class="form-control-label") }}
+                                {{ form.company_industry(class="form-control form-control-lg") }}
+                            </div>
+                            <div class="form-group col-md-6">
+                                {{ form.company_size.label(class="form-control-label") }}
+                                {{ form.company_size(class="form-control form-control-lg") }}
+                            </div>
+                        </div>
+
+                        <h5 class="text-primary border-bottom pb-2 mt-4 mb-3">Recruiter Details</h5>
+                        
+                        <div class="form-group">
+                            {{ form.recruiter_name.label(class="form-control-label") }}
+                            {{ form.recruiter_name(class="form-control form-control-lg") }}
+                        </div>
+                        
+                        </fieldset>
+                    <div class="form-group mt-4">
+                        {{ form.submit(class="btn btn-primary btn-lg btn-block") }}
+                    </div>
+                </form>
+            </div>
+            <div class="mt-4">
+                <a href="{{ url_for('employer.dashboard') }}" class="btn btn-secondary">← Back to Dashboard</a>
+            </div>
+        </div>
+    </div>
+{% endblock content %}

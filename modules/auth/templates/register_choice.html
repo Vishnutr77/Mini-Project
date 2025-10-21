@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block content %}
+    <div class="row justify-content-center mt-5 pt-5">
+        <div class="col-md-8">
+            <div class="card shadow-lg p-4 mb-5 bg-white rounded text-center">
+                <div class="card-body">
+                    <h2 class="card-title text-dark mb-4 font-weight-bold">Join QuickHire</h2>
+                    <p class="lead mb-4 text-muted">
+                        Select your role to create your **QuickHire** account and begin your journey.
+                    </p>
+                    
+                    <div class="row mt-5">
+                        
+                        <div class="col-md-6 mb-3">
+                            <div class="card h-100 border-success shadow-sm">
+                                <div class="card-body">
+                                    <h4 class="card-title text-success mt-2">I am a Job Seeker 🧑‍💻</h4>
+                                    <p class="card-text text-muted">
+                                        Find instant job matches and analyze your resume against employer requirements.
+                                    </p>
+                                    <a href="{{ url_for('auth.register_jobseeker') }}" class="btn btn-outline-success btn-lg btn-block mt-3">
+                                        Sign Up as Job Seeker
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="col-md-6 mb-3">
+                            <div class="card h-100 border-primary shadow-sm">
+                                <div class="card-body">
+                                    <h4 class="card-title text-primary mt-2">I am an Employer 🏢</h4>
+                                    <p class="card-text text-muted">
+                                        Post vacancies and efficiently screen candidates ranked by our ML match score.
+                                    </p>
+                                    <a href="{{ url_for('auth.register_employer') }}" class="btn btn-outline-primary btn-lg btn-block mt-3">
+                                        Sign Up as Employer
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                        
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-top pt-3 text-center">
+                <small class="text-muted">
+                    Already have an account? <a class="ml-2 font-weight-bold" href="{{ url_for('auth.login') }}">Log In</a>
+                </small>
+            </div>
+        </div>
+    </div>
+{% endblock content %}

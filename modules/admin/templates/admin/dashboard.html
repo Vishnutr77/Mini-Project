@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+    <h2 class="mb-4">Admin Control Panel</h2>
+    <div class="alert alert-warning">
+        **TODO:** Implement user control (view, delete Job Seekers and Employers) in this section.
+    </div>
+    
+    <h3>System Overview</h3>
+    <p>Total Job Seekers: {{ jobseeker_count }}</p>
+    <p>Total Employers: {{ employer_count }}</p>
+    <p>Total Jobs Posted: {{ job_count }}</p>
+    
+    <a href="{{ url_for('admin.manage_users') }}" class="btn btn-danger">Manage Users (Coming Soon)</a>
+{% endblock content %}

@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% block content %}
+    <h1 class="mb-4 text-dark">Applicants for: <span class="text-primary">{{ job.title }}</span></h1>
+    <p class="lead text-muted">Total Applicants: {{ applicants | length }}</p>
+    
+    <div class="card shadow-lg mb-4">
+        <div class="card-header bg-primary text-white">
+            <h5 class="mb-0">Candidate Ranking by Match Score 🎯</h5>
+        </div>
+        <div class="card-body p-0">
+            {% if applicants %}
+            <table class="table table-striped table-hover mb-0">
+                <thead class="thead-light">
+                    <tr>
+                        <th>Candidate Name</th>
+                        <th>Match Score (NLP)</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for applicant in applicants %}
+                    <tr>
+                        <td class="font-weight-bold">{{ applicant.user.username | capitalize }}</td>
+                        <td>
+                            <strong class="h5 
+                                {% if applicant.application.match_score >= 80 %}text-success
+                                {% elif applicant.application.match_score >= 50 %}text-warning
+                                {% elif applicant.application.match_score >= 30 %}text-info
+                                {% else %}text-muted{% endif %}"
+                            >
+                                {{ applicant.match_score }}%
+                            </strong>
+                        </td>
+                        <td>
+                            <span class="badge 
+                                {% if applicant.application.status == 'Accepted' %}badge-success
+                                {% elif applicant.application.status == 'Ineligible' %}badge-danger
+                                {% else %}badge-secondary{% endif %}">
+                                {{ applicant.application.status }}
+                            </span>
+                        </td>
+                        <td>
+                            {% if applicant.application.status != 'Accepted' %}
+                                <form method="POST" action="{{ url_for('employer.accept_applicant', application_id=applicant.application.id) }}" style="display: inline;">
+                                    <button type="submit" class="btn btn-success btn-sm">Accept</button>
+                                </form>
+                            {% else %}
+                                <button class="btn btn-secondary btn-sm disabled">Accepted</button>
+                            {% endif %}
+                            <a href="#" class="btn btn-outline-primary btn-sm ml-2 disabled">View Profile</a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            {% else %}
+            <div class="alert alert-warning m-3">No applicants have applied for this job yet.</div>
+            {% endif %}
+        </div>
+    </div>
+    
+    <div class="mt-4">
+        <a href="{{ url_for('employer.dashboard') }}" class="btn btn-secondary">← Back to Dashboard</a>
+    </div>
+{% endblock content %}

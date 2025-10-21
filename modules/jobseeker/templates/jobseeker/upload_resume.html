@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block content %}
+    <div class="row justify-content-center mt-4">
+        <div class="col-md-7">
+            <div class="card shadow-lg p-4 mb-5 bg-white rounded">
+                <h2 class="card-title text-center text-warning mb-4">Resume Analyzer & Upload</h2>
+                
+                <p class="text-muted text-center mb-4">
+                    Upload your latest resume (PDF or DOCX) to analyze your skills and update your profile for job matching.
+                </p>
+                
+                <form method="POST" action="" enctype="multipart/form-data">
+                    {{ form.hidden_tag() }}
+                    <fieldset class="form-group">
+                        
+                        <div class="form-group">
+                            {{ form.resume.label(class="form-control-label h5 text-dark") }}
+                            {{ form.resume(class="form-control-file btn btn-outline-secondary btn-block") }}
+                            <small class="form-text text-info mt-2">Allowed formats: PDF, DOCX (Max size 5MB).</small>
+                            {% for error in form.resume.errors %}
+                                <span class="text-danger">{{ error }}</span>
+                            {% endfor %}
+                        </div>
+                    </fieldset>
+                    <div class="form-group mt-4">
+                        {{ form.submit(class="btn btn-warning btn-lg btn-block") }}
+                    </div>
+                </form>
+                
+                {% if profile and profile.skills_json %}
+                <div class="mt-4 border-top pt-3">
+                    <h5 class="text-success">Last Parsed Skills:</h5>
+                    <p class="small text-dark">{{ profile.skills_json }}</p>
+                </div>
+                {% endif %}
+                
+                <div class="mt-2 text-center">
+                    <a href="{{ url_for('jobseeker.dashboard') }}" class="btn btn-link">← Back to Dashboard</a>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock content %}

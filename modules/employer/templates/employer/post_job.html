@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block content %}
+    <div class="row justify-content-center mt-4">
+        <div class="col-md-9">
+            <div class="card shadow p-4 mb-5 bg-white rounded">
+                <h2 class="card-title text-center text-primary mb-4">Post New Job Vacancy</h2>
+                <form method="POST" action="">
+                    {{ form.hidden_tag() }}
+                    <fieldset class="form-group">
+                        
+                        <h5 class="text-primary border-bottom pb-2 mb-3">Job Details</h5>
+                        <div class="form-group">
+                            {{ form.title.label(class="form-control-label") }}
+                            {{ form.title(class="form-control form-control-lg", placeholder="e.g., Senior Python Developer (NLP Focus)") }}
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group col-md-6">
+                                {{ form.location.label(class="form-control-label") }}
+                                {{ form.location(class="form-control form-control-lg", placeholder="City, State / Remote") }}
+                            </div>
+                            <div class="form-group col-md-6">
+                                {{ form.salary.label(class="form-control-label") }}
+                                {{ form.salary(class="form-control form-control-lg", placeholder="e.g., $70k - $90k") }}
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            {{ form.description.label(class="form-control-label") }}
+                            {{ form.description(class="form-control", rows=8, placeholder="Describe the role, responsibilities, and CRUCIAL SKILLS (e.g., 3+ years of Python, SQL, Flask, NLP experience required) for best matching results.") }}
+                            <small class="form-text text-muted">The more detailed the description, the better the NLP matching engine works.</small>
+                        </div>
+                    </fieldset>
+                    <div class="form-group mt-4">
+                        {{ form.submit(class="btn btn-primary btn-lg btn-block") }}
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+{% endblock content %}

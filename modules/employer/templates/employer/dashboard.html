@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block content %}
+    <h1 class="mb-4 text-primary">Employer Dashboard 🏢</h1>
+    
+    <div class="card shadow-sm mb-5 p-4 bg-light">
+        <h3 class="card-title text-dark">Welcome Back, {{ current_user.username | capitalize }}</h3>
+        <p class="card-text text-muted">Manage your job postings and review candidates ranked by our NLP matching score.</p>
+        
+        <a href="{{ url_for('employer.post_job') }}" class="btn btn-success btn-lg mt-3 shadow">
+            <i class="fas fa-plus-circle"></i> Post a New Vacancy
+        </a>
+    </div>
+    
+    <h3 class="border-bottom pb-2 mb-3">Your Active Job Postings</h3>
+    
+    {% if jobs %}
+        <div class="card shadow">
+            <table class="table table-striped table-hover mb-0">
+                <thead class="thead-light">
+                    <tr>
+                        <th scope="col">Job Title</th>
+                        <th scope="col">Location / Salary</th>
+                        <th scope="col">Total Applications</th>
+                        <th scope="col">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for job in jobs %}
+                        <tr>
+                            <td class="font-weight-bold text-primary">{{ job.title }}</td>
+                            <td>{{ job.location or 'N/A' }} / {{ job.salary or 'N/A' }}</td>
+                            <td>
+                                <span class="badge badge-info badge-pill">{{ job.applications.count() }} Candidates</span>
+                            </td>
+                            <td>
+                                <a href="{{ url_for('employer.view_applicants', job_id=job.id) }}" class="btn btn-primary btn-sm">
+                                    Review Candidates
+                                </a>
+                                <a href="{{ url_for('employer.edit_job', job_id=job.id) }}" class="btn btn-outline-secondary btn-sm">Edit</a>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <div class="alert alert-info">
+            You haven't posted any jobs yet. Click the button above to get started!
+        </div>
+    {% endif %}
+
+{% endblock content %}

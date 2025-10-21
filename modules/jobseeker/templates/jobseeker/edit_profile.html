@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block content %}
+    <div class="row justify-content-center mt-4">
+        <div class="col-md-7">
+            <div class="card shadow-lg p-4 mb-5 bg-white rounded">
+                <h2 class="card-title text-center text-info mb-4">Edit Profile Details</h2>
+                
+                <form method="POST" action="{{ url_for('jobseeker.edit_profile') }}">
+                    {{ form.hidden_tag() }}
+                    <fieldset class="form-group">
+                        
+                        <h5 class="text-info border-bottom pb-2 mb-3">Personal & Contact</h5>
+                        
+                        <div class="form-row">
+                            <div class="form-group col-md-6">
+                                {{ form.full_name.label(class="form-control-label") }}
+                                {{ form.full_name(class="form-control form-control-lg") }}
+                            </div>
+                            <div class="form-group col-md-6">
+                                {{ form.phone_number.label(class="form-control-label") }}
+                                {{ form.phone_number(class="form-control form-control-lg") }}
+                            </div>
+                        </div>
+                        
+                        <h5 class="text-info border-bottom pb-2 mt-4 mb-3">Experience & Education</h5>
+                        
+                        <div class="form-row">
+                            <div class="form-group col-md-6">
+                                {{ form.highest_education.label(class="form-control-label") }}
+                                {{ form.highest_education(class="form-control form-control-lg") }}
+                            </div>
+                            <div class="form-group col-md-6">
+                                {{ form.experience_level.label(class="form-control-label") }}
+                                {{ form.experience_level(class="form-control form-control-lg") }}
+                            </div>
+                        </div>
+
+                    </fieldset>
+                    
+                    <div class="form-group mt-4">
+                        {{ form.submit(class="btn btn-info btn-lg btn-block") }}
+                        <a href="{{ url_for('jobseeker.dashboard') }}" class="btn btn-secondary btn-block mt-2">Cancel</a>
+                    </div>
+                </form>
+                
+                <p class="mt-4 border-top pt-3 text-center">
+                    To update your job skills, use the 
+                    <a href="{{ url_for('jobseeker.upload_resume') }}" class="text-warning font-weight-bold">Resume Upload Page</a>.
+                </p>
+
+            </div>
+        </div>
+    </div>
+{% endblock content %}
